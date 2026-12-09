@@ -129,10 +129,11 @@ svg text{font-family:Rubik,Arial,sans-serif;font-size:15px;fill:var(--ink);paint
 @media(max-width:600px){body{font-size:16px}.route{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 0}.route::before{display:none}.ladder{grid-template-columns:repeat(4,minmax(0,1fr))}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";color:var(--mut);font-size:13px}.unit summary .tag{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
 </style>
+<link rel="stylesheet" href="workspace.css">
 </head>
 <body>
 <nav><div class="row">
-<a href="#top">ראשי</a><a href="#units">5 היחידות</a><a href="#bank">שאלות בסגנון מבחן</a><a href="#drill">איזו נוסחה?</a><a href="#sheet">דף נוסחאות למבחן</a><a href="#formulas">מחברת נוסחאות</a><a href="#map">מפת מושגים</a><a href="#glossary">מילון</a><a href="#tracker">מעקב התקדמות</a><a href="#errors">טעויות בשקפים</a>
+<a href="#top">ראשי</a><a href="#units">5 היחידות</a><a href="#bank">שאלות בסגנון מבחן</a><a href="#drill">איזו נוסחה?</a><a href="#notebook">מחברת חופשית</a><a href="#sheet">דף נוסחאות למבחן</a><a href="#formulas">מחברת נוסחאות</a><a href="#map">מפת מושגים</a><a href="#glossary">מילון</a><a href="#tracker">מעקב התקדמות</a><a href="#errors">טעויות בשקפים</a>
 </div></nav>
 
 <header class="band paper" id="top"><div class="wrap">
@@ -203,6 +204,7 @@ svg text{font-family:Rubik,Arial,sans-serif;font-size:15px;fill:var(--ink);paint
 <section class="band" id="bank" style="border-top:1px solid var(--line)"><div class="wrap">
 <h2>שאלות בסגנון מבחן</h2>
 <p>לכל יחידה שאלות מכמה סוגים: הבנה, בחירת נוסחה, סימון כוחות וחישוב. נסי לבד קודם, ואם נתקעת פתחי רמז אחד בכל פעם. רק החומר מהמצגות, ו-g = 9.8.</p>
+<p class="note">בשאלות שצריך בהן שרטוט או חישוב, מחברת העבודה נפתחת כשמתחילים לעבוד על השאלה. אפשר למזער אותה בלי לאבד את העבודה, ולפתוח מחברת ידנית בכל שאלה אחרת.</p>
 <div class="chips" id="bchips"></div>
 <div class="qb" id="blist"></div>
 </div></section>
@@ -218,6 +220,11 @@ svg text{font-family:Rubik,Arial,sans-serif;font-size:15px;fill:var(--ink);paint
 </div>
 </div></section>
 
+<section class="band paper" id="notebook"><div class="wrap">
+<h2>מחברת חופשית</h2>
+<p>דף עבודה לכל תרגיל, למשל מהמצגות או מהמחברת: שרטוט כוחות על מערכת צירים, נתונים ומבוקש, שלבי פתרון, שיטת הטבלה ומחשבון. הכלים לא פותרים בשבילך. ערכים שהמחשב חישב מוסתרים עד שלוחצים "ערכים מחושבים", ומופיעים במסגרת מקווקות. העבודה נשמרת בדפדפן.</p>
+<div id="wsfree"></div>
+</div></section>
 <section class="band paper" id="sheet"><div class="wrap cols">
 <div>
 <h2>דף נוסחאות למבחן</h2>
@@ -491,7 +498,7 @@ const B=[
 ];
 let uf=0;
 const HN=['רמז ראשון','רמז שני'];
-function drawB(){$('#blist').innerHTML=B.filter(q=>!uf||q[0]===uf).map(q=>`<div class="qc" style="--k:var(${K[q[0]]})"><span class="qt">יחידה ${q[0]} · ${q[1]}</span><p>${q[2]}</p>${q[3].map((h,i)=>`<details><summary>${HN[i]}</summary><div class="ans">${h}</div></details>`).join('')}<details><summary>פתרון מלא</summary><div class="ans">${q[4]}</div></details></div>`).join('');}
+function drawB(){$('#blist').innerHTML=B.filter(q=>!uf||q[0]===uf).map(q=>`<div class="qc" data-q="b${B.indexOf(q)+1}" data-u="${q[0]}" data-t="${q[1]}" style="--k:var(${K[q[0]]})"><span class="qt">יחידה ${q[0]} · ${q[1]}</span><p>${q[2]}</p>${q[3].map((h,i)=>`<details><summary>${HN[i]}</summary><div class="ans">${h}</div></details>`).join('')}<details><summary>פתרון מלא</summary><div class="ans">${q[4]}</div></details></div>`).join('');document.dispatchEvent(new Event('bank:render'));}
 $('#bchips').innerHTML=['הכול',1,2,3,4,5].map((u,i)=>`<button type="button" data-u="${i}" aria-pressed="${i===0}">${i?'יחידה '+u:u}</button>`).join('');
 $('#bchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;uf=+b.dataset.u;$('#bchips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawB();});
 drawB();
@@ -526,5 +533,6 @@ shuffle();
 }
 </script>
 
+<script src="workspace.js"></script>
 </body>
 </html>
