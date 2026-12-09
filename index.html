@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פיזיקה – מבחן אמצע</title>
+<meta name="description" content="אתר לימוד בעברית לפיזיקה בסיסית: יחידות ומדידות, מסה ומשקל, וקטורים ושקול כוחות. כולל שרטוט אינטראקטיבי של פירוק כוח, 5 יחידות לימוד עם הסברים, שרטוטים, דוגמאות פתורות ותרגילים עם תשובות נסתרות, דף נוסחאות למבחן, שאלות בסגנון מבחן, תרגיל בחירת נוסחה, מחברת נוסחאות, מפת מושגים, מילון ומעקב התקדמות. נראה כמו מחברת מעבדה על נייר משבצות.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A7%B2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and exact
+   IDEA a physics lab notebook on graph paper, every force in its own colour
+   PICTURE a live free-body diagram: drag the pull angle and watch N, f and the components change
+   COLOUR white paper with a pale grid, ink, force colours W red, N blue, F green, f orange
+   TYPE Rubik for titles, Assistant for text
+   LAYOUT sticky tab row; hero = title + live diagram; route of 9 units; then units, formulas, map, glossary, tracker */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f141b);--ink:light-dark(#15202b,#e6ecf3);--mut:light-dark(#566271,#9aa7b6);
+--card:light-dark(#f6f8fb,#161e29);--line:light-dark(#dfe5ee,#253142);--grid:light-dark(#e6edf7,#1b2533);
+--w:light-dark(#d42a35,#ff6b74);--n:light-dark(#1f5fd6,#6ea3ff);--F:light-dark(#08855a,#3fd19a);--fr:light-dark(#d96a00,#ffa24a);
+--a:light-dark(#0e7490,#3cc3dc);--b:light-dark(#4338ca,#8f88ff);--c:light-dark(#b45309,#f0a44c);
+--acc:light-dark(#1f5fd6,#6ea3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}h3{font-size:20px}
+p{margin:.4em 0}
+a{color:var(--acc)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,12px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:8px 12px;border-radius:999px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+.lead{font-size:19px;color:var(--mut);max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px}
+.fact b{font-family:Rubik}
+.lab{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+.lab svg{display:block;width:100%;height:auto}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) 4.5em;gap:6px 10px;align-items:center;margin-top:8px;font-size:15px}
+.ctl output{font-family:Rubik;text-align:left;direction:ltr;white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--F)}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:6px;margin-top:10px}
+.read div{border-radius:10px;padding:6px 10px;background:var(--card);font-size:14px}
+.read b{display:block;font-family:Rubik;font-size:18px;direction:ltr;text-align:right}
+.note{font-size:14px;color:var(--mut)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:6px}
+.leg i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-left:5px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:18px;position:relative}
+.route::before{content:"";position:absolute;top:22px;right:5%;left:5%;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--b) 0 60%,var(--c) 60%)}
+.st{position:relative;text-align:center;text-decoration:none;color:var(--ink);padding:0 3px}
+.st .dot{width:50px;height:50px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font:700 20px Rubik;background:var(--bg);border:5px solid var(--k);color:var(--k)}
+.st.done .dot{background:var(--k);color:var(--bg)}
+.st.on .dot{background:color-mix(in srgb,var(--k) 25%,var(--bg))}
+.st small{display:block;font-size:13px;line-height:1.25}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.blk{border-top:6px solid var(--k);background:var(--card);border-radius:0 0 12px 12px;padding:14px 16px}
+.blk h3{color:var(--k)}
+.blk ul{margin:.4em 0 0;padding-inline-start:1.1em;font-size:15px}
+details.unit{border:1px solid var(--line);border-inline-start:6px solid var(--k);border-radius:12px;margin:12px 0;background:var(--bg)}
+details.unit>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;padding:14px 16px;min-height:56px}
+details.unit>summary::-webkit-details-marker{display:none}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font:700 18px Rubik}
+.unit summary h3{flex:1}
+.unit summary .tag{font-size:13px;color:var(--mut);white-space:nowrap}
+.unit summary::after{content:"+";font:700 24px Rubik;color:var(--k)}
+.unit[open] summary::after{content:"−"}
+.ub{padding:0 16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 26px}
+.ub .full{grid-column:1/-1}
+.fig{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+.fig svg{display:block;width:100%;height:auto;max-height:340px}
+figure{margin:0}
+figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+.src,.add{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px;margin-inline-end:4px;vertical-align:1px}
+.src{background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a)}
+.add{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.eq{font-family:Rubik;font-size:20px;direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--card);border-radius:8px;padding:2px 10px;margin:2px 0}
+.ex{background:var(--card);border-radius:12px;padding:12px 16px}
+.ex ol{margin:.3em 0;padding-inline-start:1.3em}
+.tasks{counter-reset:t;display:grid;gap:8px}
+.task{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.task p{margin:0}
+.task p::before{counter-increment:t;content:counter(t) ". ";font:700 16px Rubik;color:var(--k)}
+.task details{margin-top:6px}
+.task summary{cursor:pointer;font-weight:700;color:var(--acc);font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+.task .ans{background:var(--card);border-radius:8px;padding:6px 10px;margin-top:4px;font-size:16px}
+.chk{border:2px dashed var(--k);border-radius:12px;padding:10px 14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-family:Rubik;font-weight:500;color:var(--mut);font-size:14px}
+.scroll{overflow-x:auto}
+.ladder{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;text-align:center;font-size:14px}
+.ladder div{background:var(--card);border-radius:8px;padding:6px 2px}
+.ladder b{display:block;font:700 20px Rubik}
+.ladder span{direction:ltr;display:block}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:280px;font-size:14px;text-align:center}
+.quad div{background:var(--card);border-radius:8px;padding:6px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.fc{border:1px solid var(--line);border-top:5px solid var(--k);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.fc .eq{font-size:22px}
+.fc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:8px 0 0;font-size:15px}
+.fc dt{color:var(--mut)}.fc dd{margin:0}
+.fgh{margin:22px 0 10px;color:var(--k);font-size:22px}
+.map{max-width:720px;margin:0 auto}
+.map svg{width:100%;height:auto;display:block}
+.search{width:100%;max-width:420px;font:16px Assistant,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.trk select{font:15px Assistant,sans-serif;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px}
+.bar{height:12px;background:var(--card);border-radius:6px;overflow:hidden;margin:6px 0 14px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--F);width:0;transition:width .4s}
+.err li{margin-bottom:8px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+svg text{font-family:Rubik,Arial,sans-serif;font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.cI{stroke:var(--ink)}.cW{stroke:var(--w)}.cN{stroke:var(--n)}.cF{stroke:var(--F)}.cf{stroke:var(--fr)}
+.tW{fill:var(--w)}.tN{fill:var(--n)}.tF{fill:var(--F)}.tf{fill:var(--fr)}
+.ar{stroke-width:4;fill:none;stroke-linecap:round}
+.dsh{stroke-dasharray:6 5;stroke-width:2.5}
+.box{fill:color-mix(in srgb,var(--mut) 18%,var(--bg));stroke:var(--ink);stroke-width:2}
+@media(max-width:860px){.hero,.ub,.cols{grid-template-columns:minmax(0,1fr)}.blocks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.route{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 0}.route::before{display:none}.ladder{grid-template-columns:repeat(4,minmax(0,1fr))}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";color:var(--mut);font-size:13px}.unit summary .tag{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="row">
+<a href="#top">ראשי</a><a href="#units">5 היחידות</a><a href="#bank">שאלות בסגנון מבחן</a><a href="#drill">איזו נוסחה?</a><a href="#sheet">דף נוסחאות למבחן</a><a href="#formulas">מחברת נוסחאות</a><a href="#map">מפת מושגים</a><a href="#glossary">מילון</a><a href="#tracker">מעקב התקדמות</a><a href="#errors">טעויות בשקפים</a>
+</div></nav>
+
+<header class="band paper" id="top"><div class="wrap">
+<div class="hero">
+<div>
+<h1>פיזיקה למבחן האמצע</h1>
+<p class="lead">החומר למבחן: הנושאים של המצגות "מימדים וגדלים" ו"כוחות 1", ב-5 יחידות. מהתוספת וממצגת התרגול נכלל רק מה שעוסק באותם נושאים.</p>
+<div class="facts">
+<span class="fact">המבחן: <b>יום חמישי</b></span>
+<span class="fact">תאוצת הכובד: <b dir="ltr">g = 9.8 m/s²</b></span>
+<span class="fact">בחומר: <b>מימדים וגדלים + כוחות 1</b></span>
+<span class="fact">במבחן: <b>דף נוסחאות + מחשבון</b></span>
+<span class="fact">חוקי ניוטון וחיכוך: <b>לא במבחן</b></span>
+</div>
+<p class="note" style="margin-top:14px"><span class="src">מהמצגת</span> לקוח ישירות מחומר הקורס. <span class="add">הסבר נוסף</span> הוא תוספת שלי כדי לעזור להבין.</p>
+</div>
+<div class="lab" aria-label="דיאגרמת כוחות חיה">
+<h3 style="font-size:17px;margin-bottom:4px">פירוק כוח לרכיבים: הזיזי את הזווית ואת הכוח</h3>
+<svg id="hero" viewBox="0 0 420 330" role="img" aria-label="תרשים כוחות על ארגז הנגרר בזווית"></svg>
+<div class="leg"><span><i style="background:var(--F)"></i>F הכוח</span><span><i style="background:var(--n)"></i>Fx רכיב X</span><span><i style="background:var(--w)"></i>Fy רכיב Y</span></div>
+<div class="ctl">
+<label for="ang">זווית α</label><input id="ang" type="range" min="0" max="90" value="35"><output id="angO">35°</output>
+<label for="frc">כוח F</label><input id="frc" type="range" min="10" max="250" step="5" value="150"><output id="frcO">150 N</output>
+</div>
+<div class="read" id="read"></div>
+<p class="note" id="rnote"></p>
+</div>
+</div>
+
+<h2 style="margin-top:34px">מסלול הלימוד</h2>
+<p>כל יחידה נשענת על היחידות שלפניה. לחיצה על תחנה פותחת אותה. הצבע מראה את הגוש, והמילוי את הסטטוס במעקב.</p>
+<div class="route" id="route"></div>
+<div class="blocks">
+<div class="blk" style="--k:var(--c)"><h3>גוש א: מדידות וגדלים (מימדים וגדלים)</h3><ul><li>גודל פיזיקלי, יחידות וקידומות</li><li>המרות וכתיב מדעי</li><li>מסה, משקל וצפיפות</li></ul></div>
+<div class="blk" style="--k:var(--b)"><h3>גוש ב: וקטורים ושקול כוחות (כוחות 1)</h3><ul><li>כוח כווקטור וכללי הסימון</li><li>sin, cos, tan ופיתגורס</li><li>פירוק לרכיבים ושיטת הטבלה</li></ul></div>
+</div>
+</div></header>
+
+<section class="band" id="units"><div class="wrap">
+<h2>5 היחידות</h2>
+<p>בכל יחידה: הרעיון, נוסחאות, שרטוט, שקף מהמצגת, דוגמה פתורה, תרגילים ובדיקה עצמית. התשובות מוסתרות, כדי שתפתרי לבד קודם.</p>
+<div id="ulist"></div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chips button,.dbtn{font:600 15px Assistant,sans-serif;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qb{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.qc{border:1px solid var(--line);border-top:5px solid var(--k);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.qc .qt{font-size:13px;font-weight:700;color:var(--k)}
+.qc p{margin:4px 0 8px}
+.qc details{border-top:1px solid var(--line);padding:4px 0}
+.qc summary{cursor:pointer;font-weight:700;color:var(--acc);font-size:15px;min-height:36px;display:flex;align-items:center}
+.qc .ans{background:var(--card);border-radius:8px;padding:6px 10px;margin-bottom:4px}
+.drill{max-width:760px}
+.dcard{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.dsc{font:500 clamp(19px,3vw,23px)/1.35 Rubik,Arial,sans-serif;margin:6px 0 14px}
+.dopts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dopt{font:600 18px Rubik,Arial,sans-serif;direction:ltr;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:8px}
+.dopt:focus-visible,.dbtn:focus-visible,.chips button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dopt.ok{border-color:var(--F);background:color-mix(in srgb,var(--F) 18%,var(--bg))}
+.dopt.no{border-color:var(--w);background:color-mix(in srgb,var(--w) 14%,var(--bg))}
+.dfb{min-height:3em;margin-top:12px}
+.dbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:600px){.dopts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="bank" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2>שאלות בסגנון מבחן</h2>
+<p>לכל יחידה שאלות מכמה סוגים: הבנה, בחירת נוסחה, סימון כוחות וחישוב. נסי לבד קודם, ואם נתקעת פתחי רמז אחד בכל פעם. רק החומר מהמצגות, ו-g = 9.8.</p>
+<div class="chips" id="bchips"></div>
+<div class="qb" id="blist"></div>
+</div></section>
+<section class="band" id="drill" style="background:var(--card)"><div class="wrap drill">
+<h2>איזו נוסחה?</h2>
+<p>במבחן מותר דף נוסחאות, אז הכישרון החשוב הוא לזהות איזו נוסחה מתאימה. קראי את המצב ובחרי. לא צריך לחשב.</p>
+<div class="dcard">
+<div class="note" id="dpos"></div>
+<p class="dsc" id="dsc"></p>
+<div class="dopts" id="dopts"></div>
+<div class="dfb" id="dfb" aria-live="polite"></div>
+<div class="dbar"><span id="dscore" class="note"></span><span><button class="dbtn" id="dre" type="button">מההתחלה</button> <button class="dbtn" id="dnext" type="button">לשאלה הבאה</button></span></div>
+</div>
+</div></section>
+
+<section class="band paper" id="sheet"><div class="wrap cols">
+<div>
+<h2>דף נוסחאות למבחן</h2>
+<p>מותר להביא דף נוסחאות, אז לא צריך לשנן. מה שכן צריך: לדעת <b>איזו נוסחה מתאימה לשאלה</b>. ליד כל נוסחה כתוב מתי משתמשים בה, ואפשר להעתיק את הטבלה לדף שלך.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>נוסחה</th><th>מתי להשתמש</th></tr></thead><tbody>
+<tr><td data-l="נוסחה"><span class="eq">× (60 min ⁄ 1 h)</span></td><td data-l="מתי">המרת יחידות: היחידה שרוצים להיפטר ממנה במכנה</td></tr>
+<tr><td data-l="נוסחה"><span class="eq">T(K) = T(°C) + 273</span></td><td data-l="מתי">מעבר מצלזיוס לקלווין</td></tr>
+<tr><td data-l="נוסחה"><span class="eq">W = m·g</span></td><td data-l="מתי">יש מסה ושואלים על משקל, או להפך. m בק"ג, g = 9.8 (ירח 1.6, מאדים 3.7)</td></tr>
+<tr><td data-l="נוסחה"><span class="eq">ρ = m ⁄ V</span></td><td data-l="מתי">צפיפות, מסה או נפח של חומר (גרם ⁄ סמ"ק)</td></tr>
+<tr><td data-l="נוסחה"><span class="eq">R = F1 + F2  /  R = F1 − F2</span></td><td data-l="מתי">שני כוחות על אותו ציר: אותו כיוון מחברים, כיוונים מנוגדים מחסירים</td></tr>
+<tr><td data-l="נוסחה"><span class="eq">sin α = A⁄C  cos α = B⁄C  tan α = A⁄B</span></td><td data-l="מתי">משולש ישר זווית: A ניצב מול, B ניצב ליד, C יתר</td></tr>
+<tr><td data-l="נוסחה"><span class="eq">C = √(A² + B²)</span></td><td data-l="מתי">ידועים שני ניצבים ומחפשים את היתר</td></tr>
+<tr><td data-l="נוסחה"><span class="eq">Fx = F·cos α  Fy = F·sin α</span></td><td data-l="מתי">יש כוח באלכסון. α נמדדת מציר X</td></tr>
+<tr><td data-l="נוסחה"><span class="eq">Rx = ΣFx  Ry = ΣFy</span></td><td data-l="מתי">כמה כוחות בכיוונים שונים. ימינה ולמעלה +, שמאלה ולמטה −</td></tr>
+<tr><td data-l="נוסחה"><span class="eq">R = √(Rx² + Ry²)</span></td><td data-l="מתי">גודל השקול, אחרי שחיברת רכיבים</td></tr>
+<tr><td data-l="נוסחה"><span class="eq">α = tan⁻¹(Ry ⁄ Rx)</span></td><td data-l="מתי">כיוון השקול, או זווית מתוך שני ניצבים</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>מחשבון: לבדוק לפני המבחן</h3>
+<ol class="err">
+<li><b>מצב מעלות.</b> על המסך צריך להופיע D או DEG. בדיקה: sin 30 = 0.5. אם יוצא −0.988, המחשבון ברדיאנים.</li>
+<li><b>זווית מתוך יחס:</b> SHIFT ואז tan, המספר, =. למשל tan⁻¹(0.75) = 36.87.</li>
+<li><b>כתיב מדעי:</b> 5.2 EXP (−) 3 הוא 5.2 × 10⁻³.</li>
+<li><b>שורש של סכום:</b> לשים סוגריים: √(6.25² + 2.165²) = 6.61. בלי סוגריים המחשבון מוציא שורש רק מהמספר הראשון.</li>
+<li><b>כל כפל במחשבון,</b> גם פשוט. זו הייתה טעות 60 × 90 ביומן הטעויות.</li>
+<li><b>יחידה ליד כל תשובה.</b> המחשבון לא יזכיר לך.</li>
+</ol>
+<h3 style="margin-top:16px">סדר עבודה בשאלת שקול כוחות</h3>
+<ol><li>לשרטט מערכת צירים ואת הכוחות ממרכז המסה.</li><li>לזהות את הזווית של כל כוח מציר X.</li><li>לפרק כל כוח באלכסון ל-Fx ו-Fy (שיטת הטבלה).</li><li>לחבר בכל ציר, ואז R = √(Rx² + Ry²) ו-α = tan⁻¹(Ry ⁄ Rx).</li></ol>
+</div>
+</div></section>
+
+<section class="band" id="formulas"><div class="wrap">
+<h2>מחברת נוסחאות</h2>
+<p>כל הנוסחאות מהמצגות, לפי נושא. בכל כרטיס: מה כל סימן, יחידות, מתי משתמשים, דוגמה קצרה והטעות הנפוצה.</p>
+<div id="flist"></div>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+<h2>מפת מושגים</h2>
+<p>החצים מראים מה נשען על מה. בגוש א כל חישוב נשען על יחידות נכונות. בגוש ב הדרך לשקול עוברת דרך טריגונומטריה ופירוק לרכיבים.</p>
+<div class="map"><svg id="cmap" viewBox="0 0 380 340" role="img" aria-label="מפת מושגים"></svg></div>
+</div></section>
+
+<section class="band paper" id="glossary"><div class="wrap">
+<h2>מילון מונחים</h2>
+<input class="search" id="q" type="search" placeholder="חיפוש בעברית או באנגלית" aria-label="חיפוש במילון">
+<div class="scroll"><table class="stack" id="gtab"><thead><tr><th>עברית</th><th>English</th><th>הסבר פשוט</th><th>נושא</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="tracker"><div class="wrap">
+<h2>מעקב התקדמות</h2>
+<p>הסטטוס מתעדכן לפי מה שאת מסבירה ופותרת לבד, לא לפי מה שקראת. שולטת = פותרת בלי עזרה גם שאלה משולבת.</p>
+<div class="bar"><i id="pbar"></i></div>
+<div class="scroll trk"><table class="stack" id="ttab"><thead><tr><th>#</th><th>יחידה</th><th>סטטוס</th><th>הערות</th></tr></thead><tbody></tbody></table></div>
+<p class="note">שינויים בסטטוס נשמרים רק בדפדפן הזה.</p>
+<h3 style="margin-top:26px">יומן טעויות</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>נושא</th><th>מה קרה</th><th>למה</th><th>התזכורת</th></tr></thead><tbody>
+<tr><td data-l="נושא">יחידה 1, המרות</td><td data-l="מה קרה">תשובה בלי יחידה (9.21×10⁶, 2×10⁻⁶)</td><td data-l="למה">התמקדות במספר ושכחה שהיחידה חלק מהתשובה</td><td data-l="התזכורת"><b>מספר בלי יחידה = תשובה חלקית.</b> m = 2×10⁻⁶ kg</td></tr>
+<tr><td data-l="נושא">יחידה 1, שעה וחצי בשניות</td><td data-l="מה קרה">60 × 90 = 6300</td><td data-l="למה">טעות חשבון בראש, השיטה הייתה נכונה</td><td data-l="התזכורת"><b>כל כפל לבדוק במחשבון.</b> 60 × 90 = 5400</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band paper" id="errors"><div class="wrap cols">
+<div>
+<h2>דברים בשקפים שנראים שגויים</h2>
+<p>רק מהחומר שבמבחן. כדאי לאמת מול המרצה או המתרגל. באתר הזה החישובים נעשו מחדש עם g = 9.8.</p>
+<ol class="err">
+<li><b>כוחות 1, תשובה לשאלה 1</b> (6 N ו-10 N בזווית 40°). בשקף 15.5 N ו-14.2°. בחישוב מלא יוצא 15.1 N ו-14.8°, וגם התוספת של אסף מגן מקבלת 15.09 N.</li>
+</ol>
+</div>
+<div>
+<h3>אי-התאמות קטנות</h3>
+<ul class="err">
+<li>מימדים וגדלים: "m = 0.085g" במקום 0.085 kg, ו-309.95 K חושב עם 273.15 ולא עם 273.</li>
+<li>מצגת התרגול, אלגוריתם הפירוק: בתרשים שלב 3 התווית F2y מופיעה פעמיים ו-F3y חסרה.</li>
+</ul>
+<h3 style="margin-top:16px">עדיין פתוח לברר</h3>
+<ul><li>מה פורמט המבחן? (ידוע: מותר דף נוסחאות ומחשבון)</li><li>האם נפח וצפיפות נכללים במבחן?</li></ul>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">מבוסס על המצגות "מימדים וגדלים" ו"כוחות 1" של ד"ר אסנת רוה, ועל החלקים המתאימים במצגת התרגול ובתוספת של אסף מגן. השקפים המוצגים לקוחים מהמצגות עצמן.</div></footer>
+
+<script>
+{
+const D=document,$=s=>D.querySelector(s);
+const M=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(${c})"/></marker>`;
+const DEFS=`<defs>${M('mW','--w')}${M('mN','--n')}${M('mF','--F')}${M('mf','--fr')}${M('mI','--ink')}</defs>`;
+const arr=(x1,y1,x2,y2,c,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ar c${c}${dash?' dsh':''}" marker-end="url(#m${c})"/>`;
+const tx=(x,y,s,cls='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${cls}" direction="ltr">${s}</text>`;
+const th=(x,y,s,cls='')=>`<text x="${x}" y="${y}" text-anchor="middle" class="${cls}">${s}</text>`;
+const f1=v=>(Math.round(v*10)/10).toString();
+
+/* hero: force decomposition */
+const hero=$('#hero'),ang=$('#ang'),frc=$('#frc');
+function drawHero(){
+ const a=+ang.value,F=+frc.value,r=a*Math.PI/180,Fx=F*Math.cos(r),Fy=F*Math.sin(r),k=1.1,ox=70,oy=290;
+ $('#angO').textContent=a+'°';$('#frcO').textContent=F+' N';
+ const ex=ox+Fx*k,ey=oy-Fy*k;
+ let s=DEFS+`<line x1="${ox}" y1="${oy}" x2="405" y2="${oy}" class="ln" marker-end="url(#mI)"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="12" class="ln" marker-end="url(#mI)"/>`+tx(400,oy+24,'X')+tx(ox-16,24,'Y');
+ if(a>0&&a<90)s+=`<line x1="${ex}" y1="${ey}" x2="${ex}" y2="${oy}" class="ln dsh" style="opacity:.55"/><line x1="${ex}" y1="${ey}" x2="${ox}" y2="${ey}" class="ln dsh" style="opacity:.55"/>`;
+ if(Fx*k>4)s+=arr(ox,oy,ex,oy,'N');
+ if(Fy*k>4)s+=arr(ox,oy,ox,ey,'W');
+ s+=arr(ox,oy,ex,ey,'F');
+ if(a>3){const R0=42;s+=`<path d="M${ox+R0},${oy} A${R0},${R0} 0 0,0 ${ox+R0*Math.cos(r)},${oy-R0*Math.sin(r)}" class="ln" style="stroke-width:1.5"/>`+tx(ox+(R0+14)*Math.cos(r/2),oy-(R0+14)*Math.sin(r/2)+5,'α');}
+ s+=tx(Math.min(ex+8,330),ey-8,'F = '+F+' N','tF','start');
+ if(Fx*k>4)s+=tx((ox+ex)/2,oy+24,'Fx','tN');
+ if(Fy*k>4)s+=tx(ox-8,(oy+ey)/2,'Fy','tW','end');
+ hero.innerHTML=s;
+ const R=Math.sqrt(Fx*Fx+Fy*Fy);
+ $('#read').innerHTML=`<div>Fx = F·cos α<b>${f1(Fx)} N</b></div><div>Fy = F·sin α<b>${f1(Fy)} N</b></div><div>R = √(Fx² + Fy²)<b>${f1(R)} N</b></div><div>tan⁻¹(Fy ⁄ Fx)<b>${a<90?f1(Math.atan2(Fy,Fx)*180/Math.PI)+'°':'90°'}</b></div>`;
+ $('#rnote').textContent='אם מחברים בחזרה את שני הרכיבים, עם פיתגורס ו-tan⁻¹, מקבלים בדיוק את F ואת α. כך בודקים פירוק.';
+}
+ang.addEventListener('input',drawHero);frc.addEventListener('input',drawHero);drawHero();
+
+/* static figures */
+const FIG={
+mass:`<svg viewBox="0 0 360 240">${DEFS}${th(95,22,'כדור הארץ, g = 9.8')}${th(270,22,'הירח, g = 1.6')}
+<rect x="70" y="40" width="50" height="40" rx="3" class="box"/>${tx(95,65,'60 kg')}<rect x="245" y="40" width="50" height="40" rx="3" class="box"/>${tx(270,65,'60 kg')}
+${arr(95,60,95,60+147,'W')}${arr(270,60,270,60+24,'W')}${tx(105,205,'W = 588 N','tW','start')}${tx(280,95,'W = 96 N','tW','start')}${th(270,140,'אותה מסה,')}${th(270,160,'משקל קטן פי 6')}</svg>`,
+axis:`<svg viewBox="0 0 360 200">${DEFS}${th(300,22,'אותו כיוון: מחברים')}
+${arr(30,50,130,50,'F')}${arr(30,72,80,72,'F')}<circle cx="30" cy="61" r="5" style="fill:var(--ink)"/>${tx(80,42,'5 N','tF')}${tx(55,92,'2.5 N','tF')}${tx(165,66,'=')}${arr(190,61,340,61,'N')}${tx(265,52,'R = 7.5 N','tN')}
+${th(280,128,'כיוונים מנוגדים: מחסירים')}${arr(110,160,210,160,'F')}${arr(110,160,60,160,'f')}<circle cx="110" cy="160" r="5" style="fill:var(--ink)"/>${tx(160,182,'5 N','tF')}${tx(80,182,'2.5 N','tf')}${tx(240,166,'=')}${arr(265,160,315,160,'N')}${tx(290,182,'R = 2.5 N','tN')}</svg>`,
+tri:`<svg viewBox="0 0 380 230">${DEFS}<path d="M30,185 L270,185 L270,45 Z" class="ln" style="stroke-width:3"/><path d="M256,185 v-14 h14" class="ln"/>
+<path d="M68,185 A38,38 0 0,0 62.8,166" class="ln"/>${tx(82,177,'α')}${tx(145,100,'C')}${th(122,122,'יתר')}${tx(300,110,'A')}${th(322,132,'ניצב מול α')}${tx(150,210,'B')}${th(195,210,'ניצב ליד α')}</svg>`,
+comp:`<svg viewBox="0 0 360 260">${DEFS}<line x1="60" y1="210" x2="345" y2="210" class="ln" marker-end="url(#mI)"/><line x1="60" y1="210" x2="60" y2="22" class="ln" marker-end="url(#mI)"/>${tx(340,232,'X')}${tx(48,30,'Y')}
+<line x1="224" y1="95" x2="224" y2="210" class="ln dsh" style="opacity:.6"/><line x1="224" y1="95" x2="60" y2="95" class="ln dsh" style="opacity:.6"/>
+${arr(60,210,224,210,'F',1)}${arr(60,210,60,95,'F',1)}${arr(60,210,224,95,'F')}<path d="M100,210 A40,40 0 0,0 92.8,187" class="ln"/>${tx(112,200,'α')}
+${tx(236,92,'F','tF','start')}${tx(142,236,'Fx = F·cos α','tF')}${tx(70,80,'Fy = F·sin α','tF','start')}</svg>`,
+hang:`<svg viewBox="0 0 360 240">${DEFS}<line x1="100" y1="14" x2="260" y2="14" class="ln" style="stroke-width:4"/><line x1="180" y1="14" x2="180" y2="90" class="ln"/>
+<rect x="145" y="90" width="70" height="60" rx="4" class="box"/>${th(180,112,'ילד')}${tx(180,132,'50 kg')}${arr(180,120,180,30,'F')}${arr(180,120,180,210,'W')}
+${tx(192,46,'T = 490 N','tF','start')}${tx(192,206,'W = mg = 490 N','tW','start')}${th(70,110,'ΣF = 0')}${th(70,132,'החצים באורך שווה')}</svg>`,
+pair:`<svg viewBox="0 0 360 220">${DEFS}<rect x="60" y="80" width="90" height="60" rx="8" class="box"/>${th(105,115,'ידיים')}<rect x="210" y="30" width="40" height="160" class="box"/>${th(230,22,'קיר')}
+${arr(230,110,320,110,'W')}${arr(105,110,15,110,'N')}${th(290,140,'הידיים על הקיר')}${th(275,160,'(פעולה)')}${th(70,168,'הקיר על הידיים')}${th(70,188,'(תגובה)')}${tx(300,98,'F','tW')}${tx(30,98,'−F','tN')}</svg>`,
+fric:`<svg viewBox="0 0 360 240">${DEFS}<line x1="20" y1="170" x2="340" y2="170" class="ln"/><rect x="130" y="110" width="100" height="60" rx="4" class="box"/>
+${arr(180,140,180,62,'N')}${arr(180,140,180,218,'W')}${arr(180,140,265,140,'F')}${arr(180,140,95,140,'f')}${tx(192,72,'N','tN','start')}${tx(192,214,'W = mg','tW','start')}${tx(270,132,'F','tF','start')}${tx(90,132,'f = μN','tf','end')}</svg>`,
+law2:`<svg viewBox="0 0 360 200">${DEFS}<line x1="20" y1="150" x2="340" y2="150" class="ln"/><rect x="130" y="95" width="80" height="55" rx="4" class="box"/>${tx(170,127,'2 kg')}
+${arr(170,122,250,122,'F')}${arr(170,122,150.4,122,'f')}${tx(256,127,'F = 8 N','tF','start')}${tx(144,112,'f = 1.96 N','tf','end')}
+${arr(130,60,230,60,'I',0)}${tx(180,48,'a = 3.02 m/s²')}${th(180,184,'ΣF = 8 − 1.96 = 6.04 N')}</svg>`
+};
+
+const IMG=(f,c)=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`;
+const S='<span class="src">מהמצגת</span>',A='<span class="add">הסבר נוסף</span>';
+const E=s=>`<span class="eq">${s}</span>`;
+const U=[
+{n:1,k:'--c',t:'יחידות, המרות וכתיב מדעי',tag:'מימדים וגדלים',
+body:`<div><h3>הרעיון</h3><p>${S}גודל פיזיקלי הוא תכונה שאפשר למדוד: זמן, אורך, מסה ומהירות. זמן, אורך ומסה הם הגדלים היסודיים. למדידה יש משמעות רק עם יחידה: "2 סוכר" בקפה לא אומר כלום בלי לדעת אם אלה כפיות או כפות.</p>
+<p>${E('m = 10 kg')}: m סימן הגודל, 10 הערך הכמותי, kg יחידת המידה.</p>
+<h3 style="margin-top:12px">המרה בשיטת "כפל ב-1"</h3><p>${S}אם 1 h = 60 min, אז השבר (60 min ⁄ 1 h) שווה 1. כפל ב-1 משנה רק את היחידה. שמים <b>במכנה</b> את היחידה שרוצים להיפטר ממנה, והיא מתבטלת.</p>
+<p>${E('1.5 h × (60 min ⁄ 1 h) × (60 s ⁄ 1 min) = 5400 s')}</p>
+<p>${A}עוברים ליחידה קטנה יותר? המספר גדל. ליחידה גדולה יותר? המספר קטן.</p></div>
+<div><h3>קידומות ${S}</h3><div class="ladder">${[['ג\'יגה','G','10⁹'],['מגה','M','10⁶'],['קילו','k','10³'],['סנטי','c','10⁻²'],['מילי','m','10⁻³'],['מיקרו','μ','10⁻⁶'],['נאנו','n','10⁻⁹'],['פיקו','p','10⁻¹²']].map(r=>`<div><b>${r[1]}</b>${r[0]}<span>${r[2]}</span></div>`).join('')}</div>
+<h3 style="margin-top:14px">כתיב מדעי וטמפרטורה</h3><p>מספר בין 1 ל-10, כפול 10 בחזקה: ${E('0.0052 = 5.2 × 10⁻³')}. במחשבון: 5.2 EXP (−) 3.</p><p>${S}${E('T(K) = T(°C) + 273')}</p></div>`,
+ex:['כבל באורך 2.4 km. מה אורכו במטרים ובסנטימטרים?',['בשפה פיזיקלית: L = 2.4 km','2.4 km × (1000 m ⁄ 1 km) = 2400 m','2400 m × (100 cm ⁄ 1 m) = 240,000 cm = 2.4 × 10⁵ cm']],
+tasks:[['רשמי 307 דקות בשעות.','307 min × (1 h ⁄ 60 min) = 5.12 h'],['רשמי 0.5 שניות בשעות, בכתיב מדעי.','0.5 s × (1 h ⁄ 3600 s) = 1.39 × 10⁻⁴ h'],['רשמי 3.7 ימים בשניות, בכתיב מדעי.','3.7 × 24 × 60 × 60 = 319,680 s ≈ 3.2 × 10⁵ s'],['רשמי 5.4 גרם בק"ג.','5.4 g × (1 kg ⁄ 1000 g) = 5.4 × 10⁻³ kg'],['רשמי 3.7 טון במ"ג (1 טון = 1000 ק"ג).','3700 kg = 3.7 × 10⁶ g = 3.7 × 10⁹ mg'],['טמפרטורת הגוף 36.8°C. רשמי בשפה פיזיקלית והביעי בקלווין.','T = 36.8°C → T(K) = 36.8 + 273 = 309.8 K (במצגת 309.95 K, כי שם חישבו עם 273.15)'],['כתבי בכתיב מדעי: 0.0027 ו-2912.','2.7 × 10⁻³ ו-2.912 × 10³']],
+chk:'הסבירי במילים שלך למה מותר לכפול ב-(1000 g ⁄ 1 kg). כתבת יחידה ליד כל תשובה?'},
+{n:2,k:'--c',t:'מסה, משקל וצפיפות',tag:'מימדים וגדלים',
+body:`<div><h3>מסה ומשקל</h3><p>${S}<b>מסה (m)</b> היא כמות החומר. היא לא תלויה במקום, ונמדדת בגרם, ק"ג או טון.</p><p>${S}<b>משקל (W)</b> הוא כוח המשיכה שפועל על המסה. זה כוח, ולכן נמדד בניוטון (N), והוא משתנה לפי המקום.</p>
+<p>${E('W = m · g')}  m <b>תמיד ב-kg</b>, g ב-m/s², W ב-N. ${S}N = kg·m/s².</p><p>ערכי g במצגת: כדור הארץ 9.8, הירח 1.6, מאדים 3.7.</p>
+<p>${S}<b>מלכודת:</b> "שומרי משקל הם בעצם שומרי מסה". "אני שוקלת 60 ק"ג" הוא משפט על מסה.</p>
+<h3 style="margin-top:12px">נפח וצפיפות</h3><p>${S}נפח: המקום שהחומר תופס. 1 ליטר = 1000 סמ"ק, 1 מ"ל = 1 סמ"ק.</p><p>${S}צפיפות: כמות החומר ביחידת נפח. ${E('ρ = m ⁄ V')} בגרם ⁄ סמ"ק. היא תכונה של סוג החומר, לא של הכמות.</p><p>${A}חילוץ: m = ρ·V, ו-V = m ⁄ ρ.</p></div>
+<div><div class="fig">${FIG.mass}</div><p class="note">אורך החצים בקנה מידה: אותה מסה, משקל שונה.</p>${IMG('moon','מהמצגת "מימדים וגדלים": הקשר בין משקל ומסה')}</div>`,
+ex:['מסת רכב מחקר 300 ק"ג. מה משקלו על כדור הארץ ועל הירח? האם מסתו משתנה?',['m = 300 kg, כבר בק"ג','כדור הארץ: W = 300 × 9.8 = 2940 N','הירח: W = 300 × 1.6 = 480 N','המסה לא משתנה. רק g משתנה, ולכן רק המשקל']],
+tasks:[['מסת גוף 3,333 גרם. מה משקלו על מאדים (g = 3.7)?','m = 3.333 kg → W = 3.333 × 3.7 = 12.3 N'],['מסת גוף 1.1 טון. מה משקלו על הירח (g = 1.6)?','m = 1100 kg → W = 1760 N (במצגת 1,782 N, עם g = 1.62)'],['משקל גוף על הירח 233 N. מה משקלו על כדור הארץ?','m = 233 ⁄ 1.6 = 145.6 kg → W = 145.6 × 9.8 = 1427 N (במצגת 1,409 N, עם g = 1.62)'],['משקל גוף על כדור הארץ 49 N. מה מסתו?','m = W ⁄ g = 49 ⁄ 9.8 = 5 kg'],['5 סמ"ק שמן הם 4.25 גרם. מה הצפיפות? מה מסת 12 סמ"ק?','ρ = 4.25 ⁄ 5 = 0.85 גרם ⁄ סמ"ק → m = 0.85 × 12 = 10.2 גרם'],['צפיפות אלומיניום 2.7 גרם ⁄ סמ"ק. מה נפח גוש של 270 גרם?','V = m ⁄ ρ = 270 ⁄ 2.7 = 100 סמ"ק'],['צפיפות אוויר יבש 1.12 × 10⁻³ גרם ⁄ סמ"ק. לאיזה נפח אוויר יש מסה של 1 ק"ג?','V = 1000 ⁄ (1.12 × 10⁻³) ≈ 8.9 × 10⁵ סמ"ק'],['יוני: "60 ק"ג על כדור הארץ, בערך 10 ק"ג על הירח". תמר: "600 ניוטון על כדור הארץ, הרבה פחות ניוטון על הירח". מי צדק?','תמר. משקל נמדד בניוטון וקטן על הירח. 60 ק"ג זו מסה, והיא לא משתנה.']],
+chk:'מה ההבדל בין מסה למשקל, ובאיזו יחידה כל אחד? מה קורה לכל אחד מהם על הירח?'},
+{n:3,k:'--b',t:'כוח כווקטור, כללי סימון ושקול על ציר אחד',tag:'כוחות 1, תוספת',
+body:`<div><h3>מהו כוח</h3><p>${S}תיאור שלם של כוח כולל <b>גודל וכיוון</b>. גודל כזה נקרא וקטור. יחידה: ניוטון (N). מהתוספת: לכוח יש גם נקודת הפעלה וקו פעולה.</p>
+<h3 style="margin-top:12px">ארבעת כללי הסימון ${S}</h3><ol><li>החץ מסומן <b>רק על הגוף שעליו הכוח פועל</b>.</li><li>רגל החץ במרכז המסה של הגוף.</li><li>ראש החץ בכיוון פעולת הכוח.</li><li>אורך החץ לפי גודל הכוח (קנה מידה).</li></ol>
+<p>${S}<b>כוח שקול (R)</b>: כוח אחד שמבטא את הפעולה המשותפת של כמה כוחות. ${E('R = ΣF')}</p>
+<p>${A}קובעים שימינה חיובי ושמאלה שלילי, ומחברים עם סימנים: 5 + (−2.5) = 2.5.</p></div>
+<div><div class="fig">${FIG.axis}</div><p class="note">${S}השקול בכיוון הכוח הגדול.</p>${IMG('k1_11','מהמצגת "כוחות 1": מציאת השקול R')}</div>`,
+ex:['בחבל משיכה, צד אחד מושך 100 N ימינה וצד שני 100 N שמאלה. מה השקול?',['ימינה חיובי: Rx = 100 + (−100) = 0 N','השקול אפס, ולכן החבל לא משנה את תנועתו (מהתוספת)']],
+tasks:[['מתאמנת מרימה משקולת. על איזה גוף מסמנים את הכוח שהיא מפעילה על המשקולת?','על המשקולת, כי זה הגוף שהכוח פועל עליו.'],['על ארגז: 8 N ימינה, 3 N ימינה ו-5 N שמאלה. מה השקול ולאן?','R = 8 + 3 − 5 = 6 N ימינה'],['הורה דוחף עגלה מאחור, ואחר כך מושך אותה מלפנים באותו כיוון ובאותו גודל. האם החץ שונה?','לא. החץ זהה: יוצא ממרכז המסה של העגלה ופונה קדימה.']],
+chk:'מה ארבעת כללי הסימון? למה כוח הוא וקטור ומסה לא?'},
+{n:4,k:'--b',t:'טריגונומטריה ופיתגורס',tag:'כוחות 1, תוספת',
+body:`<div><p>${S}זו יחידת המתמטיקה שכל השאר נשען עליה. במשולש ישר זווית עם זווית α:</p>
+<div class="scroll"><table><tr><th>יחס</th><th>נוסחה</th><th>במילים</th></tr><tr><td>sin α</td><td dir="ltr">A ⁄ C</td><td>ניצב מול ÷ יתר</td></tr><tr><td>cos α</td><td dir="ltr">B ⁄ C</td><td>ניצב ליד ÷ יתר</td></tr><tr><td>tan α</td><td dir="ltr">A ⁄ B</td><td>ניצב מול ÷ ניצב ליד</td></tr></table></div>
+<p>${S}<b>פיתגורס:</b> ${E('C = √(A² + B²)')}</p><p>${S}<b>מציאת זווית:</b> ${E('α = tan⁻¹(A ⁄ B)')}. במחשבון: SHIFT, tan, המספר, =.</p>
+<p>${A}המחשבון חייב להיות במעלות (D או DEG על המסך). בדיקה: sin 30 צריך לתת 0.5.</p></div>
+<div><div class="fig">${FIG.tri}</div>${IMG('trig','מהמצגת "כוחות 1": מבוא לטריגונומטריה')}</div>`,
+ex:['Fy = 60 N, Fx = 80 N. מה הזווית? (מהתוספת)',['tan α = 60 ⁄ 80 = 0.75','α = tan⁻¹(0.75) = 36.87°']],
+tasks:[['יתר 10 וזווית 30°. מה אורך הניצב מול ומה אורך הניצב ליד?','מול = 10 × sin 30° = 5. ליד = 10 × cos 30° = 8.66'],['הניצבים 3 ו-4. מה אורך היתר?','C = √(9 + 16) = √25 = 5'],['ניצב מול 2, ניצב ליד 4. מה הזווית?','α = tan⁻¹(0.5) = 26.6°']],
+chk:'איזה יחס לא משתמש ביתר? איך בודקים שהמחשבון במעלות?'},
+{n:5,k:'--b',t:'פירוק לרכיבים ושקול כוחות',tag:'כוחות 1, תוספת, תרגול',
+body:`<div><h3>הרעיון</h3><p>${S}כל כוח אפשר לראות כשקול של שני כוחות: אחד לאורך X ואחד לאורך Y. כך כוח באלכסון הופך לשני כוחות ישרים שיודעים לחבר.</p>
+<p>${E('Fx = F · cos α')} ${E('Fy = F · sin α')} (α מציר X)</p>
+<p>${A}F הוא היתר, Fx הניצב ליד ו-Fy הניצב מול. לכן cos α = Fx ⁄ F, ומכפילים ב-F.</p>
+<h3 style="margin-top:12px">שיטת הטבלה ${S}</h3><ol><li>משרטטים צירים ומזהים את זווית כל כוח.</li><li>מפרקים כל כוח ל-Fx ו-Fy.</li><li>${E('Rx = ΣFx')} ${E('Ry = ΣFy')}</li><li>${E('R = √(Rx² + Ry²)')}</li><li>${E('α = tan⁻¹(Ry ⁄ Rx)')}</li></ol>
+<p>${S}<b>זוויות עד 360°</b> (מצגת התרגול): מודדים מציר X החיובי נגד כיוון השעון, והמחשבון נותן את הסימן לבד. cos 110° שלילי, כי הכוח פונה שמאלה.</p>
+<div class="quad"><div>רבע 2<br><b dir="ltr">X− , Y+</b></div><div>רבע 1<br><b dir="ltr">X+ , Y+</b></div><div>רבע 3<br><b dir="ltr">X− , Y−</b></div><div>רבע 4<br><b dir="ltr">X+ , Y−</b></div></div>
+<p>${S}<b>טווח השקול</b> של שני כוחות: מההפרש (כיוונים מנוגדים) ועד הסכום (אותו כיוון).</p></div>
+<div><div class="fig">${FIG.comp}</div>${IMG('k1_22','מהמצגת "כוחות 1": שלבי החישוב של השקול')}${IMG('algo','מצגת התרגול: האלגוריתם ב-3 שלבים (בשלב 3 התווית F2y כפולה ו-F3y חסרה)')}${IMG('ring','מצגת התרגול: טבעת עם 4 כוחות ב-4 רבעים')}${IMG('box','מצגת התרגול: משיכת קופסה, שקול בציר X')}</div>`,
+ex:['A = 5 N אופקי. B = 2.5 N בזווית 60° מעל האופק. מה השקול? (כוחות 1)',['Ax = 5 N, Ay = 0','Bx = 2.5 · cos 60° = 1.25 N, By = 2.5 · sin 60° = 2.165 N','Rx = 6.25 N, Ry = 2.165 N','R = √(6.25² + 2.165²) = 6.61 N','α = tan⁻¹(2.165 ⁄ 6.25) = 19.1° מעל האופק']],
+tasks:[['רכיבי X ו-Y של כוח 5 N בזווית 60°.','Fx = 2.5 N, Fy = 4.33 N'],['אותו דבר לכוח 6 N בזווית 40°.','Fx = 4.60 N, Fy = 3.86 N'],['2 N על ציר X ו-4 N על ציר Y. מה השקול והזווית?','R = √(4 + 16) = 4.47 N, α = tan⁻¹(2) = 63.4°'],['3 N על ציר X ו-5 N על ציר Y. מה השקול?','R = 5.83 N, α = 59.0°'],['10 N ו-6 N בזווית 40° זה מזה. מה השקול וכיוונו?','Rx = 10 + 6 cos 40° = 14.60 N, Ry = 3.86 N → R = 15.1 N, α = 14.8° (במצגת 15.5 N, טעות עיגול; התוספת: 15.09 N)'],['6 N ו-9 N. האם השקול יכול להיות 2 N, 12 N או 16 N?','הטווח 3 N עד 15 N, ולכן רק 12 N אפשרי.'],['שלושה כוחות של 6 N, 60° בין שכנים, האמצעי לאורך Y. מה השקול?','רכיבי X מתבטלים. Ry = 6 + 3 + 3 = 12 N בכיוון הכוח האמצעי.'],['רחפן: 300 N ב-110°, 120 N ב-0°, 200 N ב-270°. מה השקול?','Rx = −102.6 + 120 = 17.4 N, Ry = 281.9 − 200 = 81.9 N → R = 83.7 N ב-78°'],['טבעת: 200 N ב-45°, 150 N ב-135°, 100 N ב-225°, 250 N ב-315°. לאן תימשך?','Rx = 141.4 N, Ry = 0 → 141.4 N ימינה לאורך X החיובי']],
+chk:'למה מפרקים כוחות לפני שמחברים? מתי Fx יוצא שלילי?'}
+];
+$('#ulist').innerHTML=U.map(u=>`<details class="unit" id="u${u.n}" style="--k:var(${u.k})"><summary><span class="num">${u.n}</span><h3>${u.t}</h3><span class="tag">${u.tag}</span></summary><div class="ub">${u.body}
+<div class="ex full"><h3>דוגמה פתורה</h3><p>${u.ex[0]}</p><ol>${u.ex[1].map(s=>`<li>${s}</li>`).join('')}</ol></div>
+<div class="full"><h3 style="margin-bottom:8px">תרגילים</h3><div class="tasks">${u.tasks.map(t=>`<div class="task"><p>${t[0]}</p><details><summary>הצגת תשובה</summary><div class="ans">${t[1]}</div></details></div>`).join('')}</div></div>
+<div class="chk full"><b>בדיקה עצמית:</b> ${u.chk}</div></div></details>`).join('');
+
+/* formulas */
+const FG=[['מדידות ויחידות','--c',[
+['W = m · g','W משקל, m מסה, g תאוצת הכובד','N, kg, m/s²','חישוב משקל, או מסה מתוך משקל (m = W ⁄ g)','300 × 9.8 = 2940 N','m בגרמים במקום ק"ג; בלבול בין מסה למשקל'],
+['ρ = m ⁄ V','ρ צפיפות, m מסה, V נפח','גרם ⁄ סמ"ק','מציאת צפיפות, מסה (m = ρV) או נפח (V = m ⁄ ρ)','4.25 ⁄ 5 = 0.85','ערבוב ק"ג עם סמ"ק'],
+['T(K) = T(°C) + 273','טמפרטורה בקלווין ובצלזיוס','K, °C','מעבר בין סולמות טמפרטורה','36.8°C = 309.8 K','לחסר במקום לחבר'],
+['× (60 min ⁄ 1 h)','שבר ששווה 1','—','החלפת יחידה בלי לשנות כמות','1.5 h = 5400 s','להפוך את השבר כך שהיחידה לא מתבטלת']]],
+['וקטורים ושקול כוחות','--b',[
+['sin α = A⁄C, cos α = B⁄C, tan α = A⁄B','A ניצב מול, B ניצב ליד, C יתר','—','פירוק כוחות ומציאת זווית','sin 30° = 0.5','מחשבון לא במעלות; החלפה בין מול לליד'],
+['C² = A² + B²','C יתר, A ו-B ניצבים','לפי הגודל','גודל השקול מתוך שני רכיבים','√(3² + 4²) = 5','לשכוח להוציא שורש'],
+['Fx = F·cos α, Fy = F·sin α','F גודל הכוח, α הזווית מציר X','N','כל כוח באלכסון','200 N ב-30° → 173.2 N ו-100 N','למדוד את α מציר Y'],
+['Rx = ΣFx, Ry = ΣFy','סכום הרכיבים בכל ציר','N','כמה כוחות בכיוונים שונים','5 + 1.25 = 6.25 N','לשכוח מינוס לכוח שמאלה או למטה'],
+['R = √(Rx² + Ry²)','R גודל השקול','N','אחרי חיבור הרכיבים','√(6.25² + 2.165²) = 6.61 N','לחבר גדלים של כוחות במקום רכיבים'],
+['α = tan⁻¹(Ry ⁄ Rx)','α כיוון השקול מציר X','°','אחרי שיש Rx ו-Ry','tan⁻¹(4⁄2) = 63.4°','להפוך מונה ומכנה']]]];
+$('#flist').innerHTML=FG.map(g=>`<h3 class="fgh" style="--k:var(${g[1]})">${g[0]}</h3><div class="fgrid">${g[2].map(r=>`<div class="fc" style="--k:var(${g[1]})"><span class="eq">${r[0]}</span><dl><dt>סימנים</dt><dd>${r[1]}</dd><dt>יחידות</dt><dd dir="ltr" style="text-align:right">${r[2]}</dd><dt>מתי</dt><dd>${r[3]}</dd><dt>דוגמה</dt><dd>${r[4]}</dd><dt>טעות נפוצה</dt><dd>${r[5]}</dd></dl></div>`).join('')}</div>`).join('');
+
+/* concept map */
+const NO={u:[285,36,'יחידות והמרות','--c'],v:[95,36,'וקטור: גודל + כיוון','--b'],w:[285,126,'משקל W = mg','--c'],d:[285,216,'צפיפות ρ = m/V','--c'],t:[95,126,'טריגונומטריה','--b'],p:[95,216,'פירוק לרכיבים','--b'],r:[190,306,'שקול כוחות R','--b']};
+const ED=[['u','w'],['w','d'],['v','p'],['t','p'],['p','r']];
+const bw=170,bh=46;
+function edge(a,b){const A=NO[a],B=NO[b];let x1=A[0],y1=A[1],x2=B[0],y2=B[1];
+ if(y1===y2){const s=Math.sign(x2-x1);x1+=s*bw/2;x2-=s*(bw/2+6);}else{const s=Math.sign(y2-y1);y1+=s*bh/2;y2-=s*(bh/2+6);}
+ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ln" style="opacity:.7" marker-end="url(#mI)"/>`;}
+$('#cmap').innerHTML=DEFS+ED.map(e=>edge(...e)).join('')+Object.values(NO).map(n=>`<rect x="${n[0]-bw/2}" y="${n[1]-bh/2}" width="${bw}" height="${bh}" rx="12" style="fill:color-mix(in srgb,var(${n[3]}) 14%,var(--bg));stroke:var(${n[3]});stroke-width:2"/><text x="${n[0]}" y="${n[1]+5}" text-anchor="middle" style="stroke:none">${n[2]}</text>`).join('');
+
+/* glossary */
+const G=[['גודל פיזיקלי','Physical quantity','תכונה שאפשר למדוד (זמן, אורך, מסה)','מדידות'],['יחידת מידה','Unit of measurement','גודל מוסכם שבעזרתו מודדים (kg, m, s)','מדידות'],['שגיאת מדידה','Measurement error','גבול הדיוק של מכשיר מדידה','מדידות'],['כתיב מדעי','Scientific notation','מספר בין 1 ל-10 כפול 10 בחזקה, למשל 5.2 × 10⁻³','מדידות'],['מסה','Mass','כמות החומר. לא משתנה ממקום למקום. ב-kg','מדידות'],['משקל','Weight','כוח המשיכה על המסה, W = mg. משתנה לפי המקום. ב-N','מדידות'],['תאוצת הכובד','Gravitational acceleration','g, 9.8 m/s² על כדור הארץ, קטנה יותר על הירח','מדידות'],['נפח','Volume','המקום שהחומר תופס. בסמ"ק, מ"ל, ליטר','מדידות'],['צפיפות (מסה סגולית)','Density','מסה ביחידת נפח, ρ = m ⁄ V. תכונה של סוג החומר','מדידות'],['כוח','Force','דחיפה או משיכה. יש לו גודל וכיוון. ב-N','וקטורים'],['וקטור','Vector','גודל שיש לו גודל וכיוון, מסומן בחץ','וקטורים'],['מרכז מסה','Center of mass','הנקודה שהמסה מתנהגת כאילו מרוכזת בה. משם יוצא החץ','וקטורים'],['קו הפעולה','Line of action','הקו שלאורכו הכוח פועל','וקטורים'],['כוח שקול','Resultant / net force','כוח אחד שמחליף את כל הכוחות יחד, R = ΣF','וקטורים'],['רכיב','Component','החלק של כוח לאורך ציר X או Y','וקטורים'],['משולש ישר זווית, יתר','Right triangle, hypotenuse','משולש עם זווית 90°. היתר הוא הצלע מול הזווית הישרה','וקטורים'],['שיווי משקל','Equilibrium','מצב שבו ΣF = 0','חוקי ניוטון'],['התמדה','Inertia','גוף ממשיך במצבו כל עוד אין שקול','חוקי ניוטון'],['פעולה ותגובה','Action and reaction','זוג כוחות שווים ומנוגדים על שני גופים שונים','חוקי ניוטון'],['כוח נורמלי','Normal force','כוח שמשטח מפעיל על גוף, מאונך למשטח','חוקי ניוטון'],['מתיחות','Tension','כוח שמעביר חוט, חבל, קפיץ או כבל','חוקי ניוטון'],['חיכוך (סטטי, דינמי)','Friction (static, kinetic)','מתנגד לתנועה. סטטי במנוחה, דינמי בתנועה','חוקי ניוטון'],['מקדם חיכוך','Coefficient of friction','μ, מספר בלי יחידה שתלוי במשטח','חוקי ניוטון'],['תאוצה','Acceleration','קצב שינוי המהירות, ב-m/s²','חוקי ניוטון'],['מהירות','Velocity','כמה מהר גוף נע ולאן, ב-m/s','חוקי ניוטון']];
+for(let i=G.length-1;i>=0;i--)if(G[i][3]==='חוקי ניוטון')G.splice(i,1);
+const gb=$('#gtab tbody');
+function drawG(){const q=$('#q').value.trim().toLowerCase();gb.innerHTML=G.filter(r=>!q||r.join(' ').toLowerCase().includes(q)).map(r=>`<tr><td data-l="עברית"><b>${r[0]}</b></td><td data-l="English" dir="ltr" style="text-align:right">${r[1]}</td><td data-l="הסבר">${r[2]}</td><td data-l="נושא">${r[3]}</td></tr>`).join('')||'<tr><td colspan="4">לא נמצא מונח כזה.</td></tr>';}
+$('#q').addEventListener('input',drawG);drawG();
+
+/* tracker */
+const ST=['לא התחלנו','בלמידה','צריך עוד תרגול','מבינה בתיאוריה','פותרת לבד','שולטת'];
+const DEF={1:[4,'בדיקת ההבנה דולגה. לשים לב: יחידות בתשובה.'],2:[1,'']};
+let saved={};try{saved=JSON.parse(localStorage.getItem('phys-tracker-v1')||'{}')}catch(e){}
+const stat=n=>saved[n]!=null?saved[n]:(DEF[n]?DEF[n][0]:0);
+function drawRoute(){$('#route').innerHTML=U.map(u=>{const s=stat(u.n);return `<a class="st ${s>=4?'done':s>=1?'on':''}" href="#u${u.n}" style="--k:var(${u.k})"><span class="dot">${u.n}</span><small>${u.t.replace(' של ניוטון','').replace(', כללי סימון ושקול על ציר אחד','')}</small></a>`}).join('');
+ const tot=U.reduce((a,u)=>a+stat(u.n),0);$('#pbar').style.width=(tot/(U.length*5)*100)+'%';}
+$('#ttab tbody').innerHTML=U.map(u=>`<tr><td data-l="#">${u.n}</td><td data-l="יחידה"><a href="#u${u.n}">${u.t}</a></td><td data-l="סטטוס"><select id="s${u.n}" aria-label="סטטוס יחידה ${u.n}">${ST.map((s,i)=>`<option value="${i}"${i===stat(u.n)?' selected':''}>${s}</option>`).join('')}</select></td><td data-l="הערות">${DEF[u.n]?DEF[u.n][1]:''}</td></tr>`).join('');
+U.forEach(u=>$('#s'+u.n).addEventListener('change',e=>{saved[u.n]=+e.target.value;try{localStorage.setItem('phys-tracker-v1',JSON.stringify(saved))}catch(err){}drawRoute();}));
+drawRoute();
+
+/* open unit from hash */
+function openHash(){const h=location.hash.slice(1);if(/^u\d$/.test(h)){const d=D.getElementById(h);if(d){d.open=true;d.scrollIntoView({block:'start'});}}}
+addEventListener('hashchange',openHash);openHash();
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const K=['','--c','--c','--b','--b','--b','--a','--a','--a','--a'];
+const B=[
+[1,'חישוב','רשמי 2.5 שעות בשניות, גם בכתיב מדעי.',['צריך שני שברים ששווים 1: משעות לדקות, ומדקות לשניות.','2.5 × 60 × 60'],'2.5 h × (60 min ⁄ 1 h) × (60 s ⁄ 1 min) = 9000 s = 9 × 10³ s'],
+[1,'הבנה','תלמידה כתבה בתשובה: m = 4.5. מה חסר, ולמה זה חשוב?',['תזכרי את הדוגמה "2 סוכר" מהמצגת.'],'חסרה יחידת המידה. בלי יחידה אי אפשר לדעת אם זה 4.5 גרם, ק"ג או טון, ולכן למספר לבד אין משמעות. תשובה נכונה: m = 4.5 kg (למשל).'],
+[1,'חישוב','המירי 750 מ"ג לק"ג, בכתיב מדעי.',['קודם ממ"ג לגרם, ואז מגרם לק"ג. כל פעם מחלקים ב-1000.','עוברים ליחידה גדולה יותר, אז המספר צריך לקטון.'],'750 mg × (1 g ⁄ 1000 mg) × (1 kg ⁄ 1000 g) = 0.00075 kg = 7.5 × 10⁻⁴ kg'],
+[2,'בחירת נוסחה','משקל של גוף על מאדים הוא 74 N (g = 3.7). מה מסתו?',['איזו נוסחה מקשרת משקל ומסה?','מחלצים m מתוך W = m·g.'],'m = W ⁄ g = 74 ⁄ 3.7 = 20 kg'],
+[2,'הבנה וחישוב','אסטרונאוט עם מסה של 80 ק"ג טס לירח (g = 1.6). מה קורה למסה ולמשקל? חשבי את שני המשקלים.',['המסה תלויה במקום? והמשקל?'],'המסה נשארת 80 kg. המשקל משתנה: כדור הארץ W = 80 × 9.8 = 784 N, הירח W = 80 × 1.6 = 128 N.'],
+[2,'חישוב','לגוש יש נפח של 50 סמ"ק ומסה של 135 גרם. מה צפיפותו? איזה חומר מהתרגילים זה יכול להיות?',['ρ = m ⁄ V, ביחידות גרם ⁄ סמ"ק.'],'ρ = 135 ⁄ 50 = 2.7 גרם ⁄ סמ"ק. זו הצפיפות של אלומיניום מהתרגיל ביחידה 2.'],
+[3,'סימון כוחות','ילדה מושכת עגלה בחבל ימינה בכוח של 20 N. על איזה גוף מסמנים את הכוח, מאיפה יוצא החץ ולאן הוא פונה?',['על איזה גוף הכוח פועל: על הילדה או על העגלה?','זכרי את ארבעת כללי הסימון.'],'על העגלה, כי עליה הכוח פועל. רגל החץ במרכז המסה של העגלה, ראש החץ ימינה, ואורך החץ לפי קנה מידה של 20 N.'],
+[3,'חישוב','על ארגז פועלים 12 N ימינה, 4 N שמאלה ו-3 N שמאלה. מה השקול ולאן?',['ימינה חיובי, שמאלה שלילי.'],'R = 12 − 4 − 3 = 5 N ימינה'],
+[3,'הבנה','על גוף פועלים שני כוחות, 7 N ו-4 N. מה השקול הגדול ביותר האפשרי ומה הקטן ביותר?',['מתי הכוחות "עוזרים" זה לזה, ומתי "מפריעים"?'],'הגדול: באותו כיוון, 7 + 4 = 11 N. הקטן: בכיוונים מנוגדים, 7 − 4 = 3 N.'],
+[4,'חישוב','במשולש ישר זווית היתר הוא 20 והזווית 30°. מה אורכי הניצבים?',['ניצב מול = יתר × sin, ניצב ליד = יתר × cos.'],'מול = 20 × sin 30° = 10. ליד = 20 × cos 30° = 17.32'],
+[4,'חישוב','הניצבים הם 6 ו-8. מה אורך היתר, ומה הזווית שמול הניצב 6?',['פיתגורס ליתר, tan⁻¹ לזווית.','tan α = מול ⁄ ליד = 6 ⁄ 8'],'C = √(36 + 64) = 10. α = tan⁻¹(0.75) = 36.87°'],
+[4,'הבנה','הקלדת sin 30 במחשבון ויצא −0.988. מה קרה, ומה עושים?',['מה התשובה הנכונה של sin 30°?'],'המחשבון לא במצב מעלות. מעבירים למצב DEG (על המסך יופיע D), ובודקים ש-sin 30 נותן 0.5.'],
+[5,'חישוב','כוח של 50 N פועל בזווית 30° מעל ציר X. מה רכיביו?',['Fx = F·cos α, Fy = F·sin α'],'Fx = 50 cos 30° = 43.3 N. Fy = 50 sin 30° = 25 N'],
+[5,'חישוב משולב','A = 10 N לאורך ציר X, ו-B = 10 N לאורך ציר Y. מה השקול ומה כיוונו?',['כאן הרכיבים כבר נתונים: Rx = 10, Ry = 10.','R = √(Rx² + Ry²), α = tan⁻¹(Ry ⁄ Rx)'],'R = √(100 + 100) = 14.14 N. α = tan⁻¹(1) = 45° מעל ציר X.'],
+[5,'הבנה וחישוב','כוח של 20 N פועל בזווית 150°, נמדדת מציר X החיובי. באיזה רבע הוא, ומה רכיביו?',['150° בין 90° ל-180°.','המחשבון ייתן את הסימן לבד.'],'רבע שני: X שלילי, Y חיובי. Fx = 20 cos 150° = −17.32 N, Fy = 20 sin 150° = 10 N.']
+];
+let uf=0;
+const HN=['רמז ראשון','רמז שני'];
+function drawB(){$('#blist').innerHTML=B.filter(q=>!uf||q[0]===uf).map(q=>`<div class="qc" style="--k:var(${K[q[0]]})"><span class="qt">יחידה ${q[0]} · ${q[1]}</span><p>${q[2]}</p>${q[3].map((h,i)=>`<details><summary>${HN[i]}</summary><div class="ans">${h}</div></details>`).join('')}<details><summary>פתרון מלא</summary><div class="ans">${q[4]}</div></details></div>`).join('');}
+$('#bchips').innerHTML=['הכול',1,2,3,4,5].map((u,i)=>`<button type="button" data-u="${i}" aria-pressed="${i===0}">${i?'יחידה '+u:u}</button>`).join('');
+$('#bchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;uf=+b.dataset.u;$('#bchips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawB();});
+drawB();
+
+const DR=[
+['נתונה מסה של סלע, ושואלים כמה הוא שוקל על הירח.',['W = m·g','ρ = m ⁄ V','Fx = F·cos α','T(K) = T(°C) + 273'],0,'משקל מתוך מסה: W = m·g, עם g של הירח (1.6).'],
+['נתון משקל של גוף על כדור הארץ, ושואלים מה המסה שלו.',['ρ = m ⁄ V','C = √(A² + B²)','W = m·g','Fy = F·sin α'],2,'מחלצים m מתוך W = m·g: m = W ⁄ g.'],
+['נתונים נפח ומסה של גוש מתכת, ושואלים מאיזה חומר הוא עשוי.',['W = m·g','ρ = m ⁄ V','R = √(Rx² + Ry²)','α = tan⁻¹(Ry ⁄ Rx)'],1,'צפיפות היא תכונה של סוג החומר: ρ = m ⁄ V.'],
+['נתון זמן בדקות, והתשובה צריכה להיות בשניות.',['× (60 s ⁄ 1 min)','T(K) = T(°C) + 273','ρ = m ⁄ V','W = m·g'],0,'המרת יחידות: כפל בשבר ששווה 1, והיחידה שרוצים להיפטר ממנה במכנה.'],
+['שואלים מה הטמפרטורה של מים ב-25°C, בקלווין.',['ρ = m ⁄ V','× (60 s ⁄ 1 min)','T(K) = T(°C) + 273','W = m·g'],2,'מעבר בין סולמות טמפרטורה: T(K) = T(°C) + 273.'],
+['שני כוחות פועלים על ארגז לאורך אותו ציר, בכיוונים מנוגדים. מה השקול?',['R = F1 + F2','R = F1 − F2','R = √(Rx² + Ry²)','Fx = F·cos α'],1,'כיוונים מנוגדים: מחסירים, והשקול בכיוון הכוח הגדול.'],
+['במשולש ישר זווית ידועים שני הניצבים. מחפשים את היתר.',['sin α = A⁄C','C = √(A² + B²)','tan α = A⁄B','cos α = B⁄C'],1,'פיתגורס: C = √(A² + B²).'],
+['ידועים היתר והזווית, ומחפשים את הניצב שמול הזווית.',['A = C·sin α','B = C·cos α','C = √(A² + B²)','α = tan⁻¹(A ⁄ B)'],0,'sin α = מול ⁄ יתר, ולכן מול = יתר × sin α.'],
+['כוח של 80 N בזווית 25° מעל האופק. כמה ממנו פועל בכיוון האופקי?',['Fy = F·sin α','Fx = F·cos α','R = √(Rx² + Ry²)','α = tan⁻¹(Ry ⁄ Rx)'],1,'הרכיב האופקי הוא הניצב ליד הזווית: Fx = F·cos α.'],
+['כוח של 80 N בזווית 25° מעל האופק. כמה ממנו פועל כלפי מעלה?',['Fx = F·cos α','Fy = F·sin α','W = m·g','C = √(A² + B²)'],1,'הרכיב האנכי הוא הניצב מול הזווית: Fy = F·sin α.'],
+['חיברת את כל הרכיבים: Rx = 12 N, Ry = 5 N. מה גודל השקול?',['α = tan⁻¹(Ry ⁄ Rx)','Fx = F·cos α','R = √(Rx² + Ry²)','R = F1 + F2'],2,'גודל השקול לפי פיתגורס: R = √(Rx² + Ry²).'],
+['יש לך Rx ו-Ry, ושואלים לאיזה כיוון השקול פונה.',['R = √(Rx² + Ry²)','α = tan⁻¹(Ry ⁄ Rx)','Fy = F·sin α','R = F1 − F2'],1,'כיוון = זווית: α = tan⁻¹(Ry ⁄ Rx), במחשבון SHIFT ואז tan.'],
+['שלושה כוחות בכיוונים שונים פועלים על טבעת. מה הצעד הראשון כדי למצוא את השקול?',['R = F1 + F2 + F3','Fx = F·cos α, Fy = F·sin α','R = √(Rx² + Ry²)','α = tan⁻¹(Ry ⁄ Rx)'],1,'קודם מפרקים כל כוח לרכיבים. אסור לחבר ישר את הגדלים של כוחות בכיוונים שונים.']
+];
+let ord=[],pos=0,ok=0,done=0,ans=false;
+function shuffle(){ord=DR.map((_,i)=>i);for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]];}pos=0;ok=0;done=0;show();}
+function show(){const d=DR[ord[pos]];ans=false;$('#dpos').textContent=`שאלה ${pos+1} מתוך ${DR.length}`;$('#dsc').textContent=d[0];
+ $('#dopts').innerHTML=d[1].map((o,i)=>`<button type="button" class="dopt" data-i="${i}">${o}</button>`).join('');$('#dfb').textContent='';$('#dnext').disabled=true;score();}
+function score(){$('#dscore').textContent=done?`${ok} נכונות מתוך ${done}`:'';}
+$('#dopts').addEventListener('click',e=>{const b=e.target.closest('.dopt');if(!b||ans)return;ans=true;const d=DR[ord[pos]],i=+b.dataset.i;done++;
+ const bs=$('#dopts').querySelectorAll('.dopt');bs[d[2]].classList.add('ok');
+ if(i===d[2]){ok++;$('#dfb').innerHTML='<b>נכון.</b> '+d[3];}else{b.classList.add('no');$('#dfb').innerHTML='<b>לא הפעם.</b> '+d[3];}
+ $('#dnext').disabled=false;if(pos===DR.length-1){$('#dnext').textContent='סיום';}score();});
+$('#dnext').addEventListener('click',()=>{if(pos<DR.length-1){pos++;show();}else{$('#dsc').textContent=`סיימת: ${ok} נכונות מתוך ${DR.length}. "מההתחלה" מתחיל סבב חדש בסדר אחר.`;$('#dopts').innerHTML='';$('#dfb').textContent='';$('#dnext').disabled=true;$('#dnext').textContent='לשאלה הבאה';}});
+$('#dre').addEventListener('click',()=>{$('#dnext').textContent='לשאלה הבאה';shuffle();});
+shuffle();
+}
+</script>
+
+</body>
+</html>
